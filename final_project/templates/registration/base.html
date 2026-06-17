@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Учёт оборудования{% endblock %}</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f5f7fa; color: #333; }
+        nav { background: #2c3e50; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: #fff; text-decoration: none; margin-right: 20px; font-weight: 500; }
+        nav a:hover { color: #1abc9c; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 25px; background: #fff; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #e0e0e0; text-align: left; }
+        th { background: #f8f9fa; }
+        .btn { display: inline-block; padding: 8px 16px; background: #3498db; color: #fff; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+        .btn-danger { background: #e74c3c; }
+        .btn:hover { opacity: 0.9; }
+        .chart-row { display: flex; align-items: center; margin-bottom: 12px; }
+        .chart-label { width: 120px; font-weight: bold; }
+        .chart-bar-bg { flex-grow: 1; background: #eef2f5; height: 20px; border-radius: 10px; margin: 0 15px; overflow: hidden; }
+        .chart-bar-fill { background: #3498db; height: 100%; border-radius: 10px; }
+    </style>
+</head>
+<body>
+<nav>
+    <div>
+        <a href="{% url 'device-list' %}">📦 Склад техники</a>
+        <a href="{% url 'report' %}">📊 Графики/Отчет</a>
+    </div>
+    <div>
+        {% if user.is_authenticated %}
+            <span style="color: #bdc3c7; margin-right: 15px;">👤 {{ user.username }} ({{ user.position }})</span>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger" style="padding: 4px 10px;">Выйти</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+            <a href="{% url 'signup' %}" class="btn">Регистрация</a>
+        {% endif %}
+    </div>
+</nav>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>
